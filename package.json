@@ -1,0 +1,40 @@
+{
+  "name": "ai-short-video-content-generator",
+  "version": "1.0.0",
+  "description": "Node.js service to generate short-form video scripts, scene prompts, and images using OpenAI",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "textonly": "node src/mainGoogle.js textonly",
+    "textandimage": "node src/mainGoogle.js textandimage",
+    "main": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} node src/main.js",
+    "main:educational": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/main.js educational",
+    "main:widescreen": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/main.js storytelling 16:9",
+    "main:no-captions": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/main.js storytelling 9:16 off",
+    "main:google": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/mainGoogle.js",
+    "main:google:educational": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/mainGoogle.js textandimage educational",
+    "main:google:widescreen": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/mainGoogle.js textandimage storytelling 16:9",
+    "main:google:no-captions": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/mainGoogle.js textandimage storytelling 9:16 off",
+    "voiceover": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/mainVoiceover.js",
+    "voiceover:fast": "ANIMATION_STYLE=${ANIMATION_STYLE:-auto} VOICEOVER_RATE=2.10 VOICEOVER_VOICE=nova node src/mainVoiceover.js"
+  },
+  "keywords": [
+    "nodejs",
+    "openai",
+    "video",
+    "shorts",
+    "reels"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^1.47.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "openai": "^4.58.1",
+    "zod": "^3.23.8"
+  }
+}
